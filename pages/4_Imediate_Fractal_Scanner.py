@@ -296,6 +296,7 @@ WATCHLIST_FNO = [
     ("OBEROIRLTY",  "NSE"), ("SOBHA",       "NSE"), ("CHAMBLFERT",  "NSE"),
     ("ZEEL",        "NSE"), ("ITCHOTELS",   "NSE"), ("IRCTC",       "NSE"),
     ("IEx",         "NSE"), ("PAYTM",       "NSE"), ("UGROCAP",     "NSE"),
+    ("RAIN",        "NSE"),
 ]
 
 # ── Nifty Midcap 100  (source: NSE marketwatch 26-May-2026)
