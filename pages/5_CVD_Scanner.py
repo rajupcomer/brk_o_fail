@@ -109,6 +109,22 @@ def fetch_1min(symbol: str, exchange: str, n_bars: int):
     if df is None or df.empty:
         return None
     df = df.rename(columns=str.lower)
+    # ------------------------------------------------------------------
+    # SERVER TIMEZONE FIX (Locks chart to Indian Standard Time)
+    # ------------------------------------------------------------------
+    try:
+        if df.index.tz is not None:
+            # If the data comes with timezone details, convert directly to IST
+            df.index = df.index.tz_convert('Asia/Kolkata').tz_localize(None)
+        else:
+            # If it's a raw/naive timestamp, treat it as UTC, convert to IST,
+            # and strip the zone info so Plotly can't warp it back to UTC.
+            df.index = df.index.tz_localize('UTC').tz_convert('Asia/Kolkata').tz_localize(None)
+    except Exception:
+        # Safe fallback: if it's already in IST or matching format, leave it
+        pass
+    # ------------------------------------------------------------------
+
     return df
 
 
