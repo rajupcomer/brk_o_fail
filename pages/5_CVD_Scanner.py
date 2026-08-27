@@ -71,8 +71,10 @@ SYMBOL_MAP = {
     "NIFTY 50":        ("NIFTY",      "NSE"),
     "BANK NIFTY":      ("BANKNIFTY",  "NSE"),
     "NIFTY FIN SERVICE": ("CNXFINANCE", "NSE"),
+    "NIFTY MID SELECT" : ("NIFTY_MID_SELECT", "NSE"),
     "NIFTY IT":        ("CNXIT",      "NSE"),
     "HDFCBANK":        ("HDFCBANK",   "NSE"),
+    "RELIANCE":        ("RELIANCE",    "NSE"),
 }
 
 # Continuous-futures fallback, used when "Use futures volume proxy" is on
@@ -80,8 +82,10 @@ FUT_MAP = {
     "NIFTY 50":          ("NIFTY1!",     "NSE"),
     "BANK NIFTY":        ("BANKNIFTY1!", "NSE"),
     "NIFTY FIN SERVICE": ("FINNIFTY1!",  "NSE"),
+    "NIFTY MID SELECT" : ("NIFTY_MID_SELECT", "NSE"),
     "NIFTY IT":          ("CNXIT",       "NSE"),
     "HDFCBANK":        ("HDFCBANK",   "NSE"),    # no liquid IT futures - keep spot
+    "RELIANCE":        ("RELIANCE",    "NSE"),
 }
 
 TF_OPTIONS = {
@@ -111,6 +115,7 @@ def fetch_1min(symbol: str, exchange: str, n_bars: int):
     df = df.rename(columns=str.lower)
     # ------------------------------------------------------------------
     # SERVER TIMEZONE FIX (Locks chart to Indian Standard Time)
+    #  Enable below time zone code ONLY IF DEPLOY otherwise for local use  comment below
     # ------------------------------------------------------------------
     try:
         if df.index.tz is not None:
